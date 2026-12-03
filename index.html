@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GARZZSTORE - BELI JASTEB OTOMATIS - GOJO</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#eaf4ff;color:#0a2540}
+.header{background:linear-gradient(135deg,#007bff,#00c6ff,#fff);padding:14px;text-align:center;color:#fff}
+.video-box{position:relative;width:100%;height:420px;background:#000;overflow:hidden}
+.video-box video,.video-box img.gojo-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video-box img.gojo-vid{animation:gojoZoom 16s ease-in-out infinite alternate;filter:saturate(1.35) contrast(1.12) brightness(1.05)}
+.video-box video{animation:gojoZoom 16s ease-in-out infinite alternate;filter:saturate(1.35) contrast(1.12) brightness(1.05)}
+@keyframes gojoZoom{from{transform:scale(1)}to{transform:scale(1.14)}}
+.gojo-glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(0,150,255,.35),transparent 55%),linear-gradient(180deg,rgba(0,0,0,.1),transparent 35%,rgba(0,0,0,.3) 60%,rgba(0,0,0,.93));pointer-events:none;z-index:1}
+.gojo-partikel{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 60% 20%,#7dd3fc,transparent),radial-gradient(3px 3px at 80% 40%,#fff,transparent),radial-gradient(2px 2px at 35% 70%,#38bdf8,transparent),radial-gradient(2px 2px at 75% 75%,#fff,transparent);animation:partikelNaik 5s ease-in-out infinite alternate;opacity:.8}
+@keyframes partikelNaik{from{transform:translateY(8px);opacity:.5}to{transform:translateY(-8px);opacity:1}}
+.video-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;padding:16px;text-align:center;z-index:2}
+.video-btns{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:5;flex-wrap:wrap;justify-content:flex-end}
+.video-btns button{background:rgba(0,0,0,.6);color:#fff;border:none;padding:7px 10px;border-radius:20px;font-size:12px;cursor:pointer}
+.video-btns button.on{background:#16a34a}
+.music-big{margin-top:8px;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.music-big.off{background:rgba(0,0,0,.6)}
+.music-edit{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.music-edit button{background:rgba(255,255,255,.9);color:#111;border:none;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer}
+.pilih-video{display:flex;gap:6px;justify-content:center;margin:10px 0 4px;flex-wrap:wrap}
+.pilih-video button{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.5);color:#fff;padding:7px 10px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer}
+.pilih-video button.on{background:#007bff;border-color:#007bff}
+.wrap{max-width:520px;margin:auto;padding:12px}
+.card{background:#fff;border-radius:20px;padding:18px;margin:14px 0;border:2px solid #dbeafe}
+.card h3{color:#007bff;margin-bottom:10px}
+input,textarea,select{width:100%;padding:14px;border-radius:12px;border:2px solid #bfdbfe;background:#f0f8ff;margin:8px 0;outline:none;font-size:15px}
+textarea{resize:vertical;min-height:70px}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(90deg,#007bff,#00c6ff);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.btn-green{background:linear-gradient(90deg,#16a34a,#22c55e)}
+.btn-white{background:#fff;color:#007bff;border:2px solid #007bff}
+.btn-outline{background:transparent;border:2px solid #007bff;color:#007bff}
+.btn-small{padding:10px;font-size:13px;margin-top:8px}
+.flex{display:flex;gap:10px}.flex>*{flex:1}
+.hidden{display:none}
+.harga{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.harga button{background:#eff6ff;border:2px solid #007bff;color:#007bff;padding:12px;border-radius:12px;font-weight:800;cursor:pointer}
+.harga button.active{background:#007bff;color:#fff}
+.harga.jasteb button{background:#fff7ed;border-color:#f97316;color:#ea580c}
+.harga.jasteb button.active{background:#f97316;color:#fff}
+.harga.uncek button{background:#faf5ff;border-color:#a855f7;color:#7e22ce}
+.harga.uncek button.active{background:#a855f7;color:#fff}
+.keuntungan{background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:14px;margin-top:14px;text-align:left;font-size:14px;line-height:1.7}
+.keuntungan b{color:#b45309}
+.keuntungan li{margin-left:18px;margin-bottom:4px}
+.result{background:#fff;color:#111;border-radius:12px;padding:12px;margin-top:10px;display:none;border:2px solid #007bff;font-size:14px}
+.pay img,.bukti img,.contoh img,.kirim img{width:100%;max-width:340px;border-radius:14px;border:3px solid #007bff;display:block;margin:10px auto;object-fit:cover;background:#f0f8ff}
+.contoh-box{border:3px dashed #16a34a;border-radius:14px;padding:12px;text-align:center;background:#f0fdf4}
+.upload-big{border:3px dashed #16a34a;border-radius:16px;padding:22px;text-align:center;cursor:pointer;background:#f0fdf4}
+.upload-big img{max-width:100%;border-radius:12px;border:3px solid #16a34a;display:none;margin-top:12px}
+.info-foto{background:#fef3c7;border:2px dashed #f59e0b;border-radius:10px;padding:10px;font-size:12px;text-align:center;margin-top:8px;color:#92400e}
+.buyer-item{display:flex;gap:10px;align-items:center;background:#f0f8ff;border:2px solid #dbeafe;border-radius:14px;padding:10px;margin-bottom:8px;text-align:left}
+.buyer-ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#007bff,#00c6ff);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex-shrink:0}
+.buyer-item small{color:#64748b}
+.badge{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:800;color:#fff}
+.badge-baru{background:#f59e0b}.badge-proses{background:#16a34a}.badge-bukti{background:#7e22ce}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+.stat div{background:#eff6ff;border:2px solid #bfdbfe;border-radius:12px;padding:10px;text-align:center}
+.stat b{font-size:20px;color:#007bff;display:block}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99;align-items:center;justify-content:center;padding:12px}
+.modal.open{display:flex}.modal-inner{background:#fff;color:#111;width:100%;max-width:580px;max-height:92vh;overflow:auto;border-radius:18px;padding:18px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #bfdbfe;padding:7px;text-align:left}th{background:#007bff;color:#fff}
+.order-form{background:#eff6ff;border:2px solid #007bff;border-radius:16px;padding:14px;margin-top:12px}
+.order-form label{font-size:13px;font-weight:700}
+.info-gmail{background:#f3e8ff;border:2px solid #a855f7;border-radius:10px;padding:10px;font-size:12px;text-align:center;margin-bottom:10px;color:#6b21a8}
+.footer-resmi{background:linear-gradient(135deg,#075e54,#25D366);color:#fff;border:none;text-align:center;padding:20px;border-radius:20px;margin:14px 0}
+.footer-resmi h3{color:#fff}
+.footer-resmi p{font-size:13px;opacity:.95}
+.channel-link{background:rgba(0,0,0,.25);border-radius:10px;padding:10px;font-size:11px;word-break:break-all;margin:10px 0}
+.wa-box{background:#f0fdf4;border:2px solid #25D366;border-radius:12px;padding:12px;text-align:center;margin-bottom:10px}
+.wa-box b{font-size:20px;color:#075e54}
+.admin-only{background:#fef3c7;border:2px dashed #f59e0b;border-radius:10px;padding:10px;font-size:12px;text-align:center;margin-top:8px;color:#92400e}
+.panel-form{background:#eff6ff;border:2px solid #007bff;border-radius:14px;padding:12px;margin:10px 0}
+.panel-form label{font-size:13px;font-weight:700}
+</style></head><body>
+<audio id="bgMusic" loop preload="auto"><source id="musicSource" src="musik.mp3" type="audio/mpeg"></audio>
+<input type="file" id="inputMusik" accept="audio/*" hidden onchange="gantiMusik(event)">
+<div class="header"><b>💙 GARZZSTORE - GOJO SATORU 💙</b><br><small>BELI JASTEB OTOMATIS - BIRU PUTIH - DATABASE ON</small></div>
+
+<!-- VIDEO GOJO 3 PILIHAN - TANPA YOUTUBE -->
+<div class="video-box" id="videoBox">
+  <video id="vid1" autoplay muted loop playsinline preload="auto" poster="https://static.wikia.nocookie.net/jujutsu-kaisen/images/5/5a/Satoru_Gojo_arrives_on_the_battlefield_%28Anime%29.png">
+    <source src="https://media.tenor.com/LGCS8U0fTFkAAAAC/gojo-satoru-jjk.mp4" type="video/mp4">
+  </video>
+  <img class="gojo-vid" id="gojoGif" src="https://media.tenor.com/LGCS8U0fTFkAAAAd/gojo-satoru-jjk.gif" onerror="this.src='https://static.wikia.nocookie.net/jujutsu-kaisen/images/5/5a/Satoru_Gojo_arrives_on_the_battlefield_%28Anime%29.png'">
+  <div class="gojo-glow"></div>
+  <div class="gojo-partikel"></div>
+  <div class="video-btns"><button id="musicBtn" onclick="toggleMusic()">🎵 Musik</button><button onclick="toggleMute('vid1',this)">🔊 Suara</button><button onclick="playVideo()">▶️ Play</button></div>
+  <div class="video-overlay"><h2>✨ GOJO SATORU ✨</h2><p>DOMAIN EXPANSION - GARZZSTORE - JASTEB GACOR</p>
+  <div class="pilih-video"><button id="btnVid1" class="on" onclick="gantiVideoGojo(1)">🟣 1. GOJO AURA</button><button id="btnVid2" onclick="gantiVideoGojo(2)">🔵 2. GOJO MATA BIRU</button><button id="btnVid3" onclick="gantiVideoGojo(3)">🔥 3. GOJO FIGHT</button></div>
+  <div id="videoCaption" style="font-size:11px;opacity:.8;margin-top:4px">🎬 Sekarang: 1. GOJO AURA</div>
+  <button id="musicBigBtn" class="music-big off" onclick="toggleMusic()">🎵 PUTAR MUSIK</button><br><small id="musicName" style="font-size:11px;opacity:.9">🎶 Musik: Bawaan</small><div class="music-edit"><button onclick="document.getElementById('inputMusik').click()">🔄 GANTI MUSIK DARI FILE</button><button onclick="hapusMusik()">🗑️ HAPUS MUSIK</button></div></div>
+</div>
+
+<div id="pageLogin" class="wrap"><div class="card" style="text-align:center"><h2 style="color:#007bff">🔐 LOGIN UNTUK MEMBELI</h2><p style="font-size:13px;color:#64748b">Isi Nama & WA, langsung bisa beli. Tanpa Key!</p>
+<label><b>👤 NAMA KAMU</b></label><input id="loginNama" placeholder="Contoh: Garzz" autocomplete="off">
+<label><b>📱 NOMOR WHATSAPP</b></label><input id="loginWA" placeholder="Contoh: 083893153774" inputmode="numeric" autocomplete="off">
+<button type="button" class="btn" onclick="loginBeli()">🚀 MASUK & BELI JASTEB</button><br><br><button type="button" class="btn btn-outline" onclick="openAdmin()">🔐 ADMIN DATABASE - LIAT SIAPA YANG BELI</button>
+<p id="loginError" style="color:red;font-size:13px;margin-top:10px"></p></div></div>
+
+<div id="pageMain" class="wrap hidden">
+<div style="display:flex;justify-content:space-between"><b>👋 Halo, <span id="showNama"></span></b><button type="button" onclick="logout()" style="background:#ef4444;color:#fff;border:none;padding:8px 12px;border-radius:8px">Logout</button></div>
+
+<div class="card"><h3>🎵 EDIT MUSIK - DARI FILE</h3><p style="font-size:13px">Mau ganti lagu? Pilih file MP3 dari HP kamu, langsung kesimpen.</p><p style="font-size:12px;color:#64748b;margin-top:6px">Lagu sekarang: <b id="musicName2">Bawaan</b></p><button type="button" class="btn btn-green btn-small" onclick="document.getElementById('inputMusik').click()">🔄 GANTI MUSIK DARI FILE HP</button><button type="button" class="btn btn-white btn-small" onclick="hapusMusik()">🗑️ BALIK KE MUSIK BAWAAN</button></div>
+
+<div class="card"><h3>🖥️ SEWA PANEL 1K - 20K</h3><p style="font-size:12px;color:#64748b">PANEL tidak pakai SEND GMAIL. Langsung transfer QRIS + upload bukti.</p><br>
+<div class="harga">
+<button type="button" onclick="pilihHarga(this,'PANEL 1 JAM : 1.000')">1 JAM<br>1.000</button><button type="button" onclick="pilihHarga(this,'PANEL 3 JAM : 2.000')">3 JAM<br>2.000</button>
+<button type="button" onclick="pilihHarga(this,'PANEL 6 JAM : 3.000')">6 JAM<br>3.000</button><button type="button" onclick="pilihHarga(this,'PANEL 12 JAM : 5.000')">12 JAM<br>5.000</button>
+<button type="button" onclick="pilihHarga(this,'PANEL 1 HARI : 7.000')">1 HARI<br>7.000</button><button type="button" onclick="pilihHarga(this,'PANEL 2 HARI : 10.000')">2 HARI<br>10.000</button>
+<button type="button" onclick="pilihHarga(this,'PANEL 3 HARI : 12.000')">3 HARI<br>12.000</button><button type="button" onclick="pilihHarga(this,'PANEL 1 MINGGU : 15.000')">1 MINGGU<br>15.000</button>
+<button type="button" onclick="pilihHarga(this,'PANEL 2 MINGGU : 18.000')">2 MINGGU<br>18.000</button><button type="button" onclick="pilihHarga(this,'PANEL 1 BULAN : 20.000')">1 BULAN<br>20.000</button>
+</div><br><p>Panel Dipilih: <b id="produkPanel">Belum Pilih</b></p>
+<div class="panel-form">
+<label>🖥️ Request Nama Panel</label><input id="panelNama" placeholder="Contoh: garzz-panel-01 / panel-garzz" autocomplete="off">
+<label>💬 Pesan Untuk Admin (Panel)</label><textarea id="panelPesan" placeholder="Tulis pesan buat admin... Contoh: Min tolong buatin panelnya cepet ya, mau buat jualan."></textarea>
+<p style="font-size:11px;color:#64748b">Nama panel wajib diisi, biar admin langsung tau mau buatin panel nama apa.</p>
+</div>
+<button type="button" class="btn" onclick="orderPanel()">🖥️ ORDER SEWA PANEL</button>
+<button type="button" class="btn btn-outline btn-small" onclick="orderPanelWA()">💬 ORDER PANEL VIA WA</button>
+<div id="panelResult" class="result"></div></div>
+
+<div class="card" style="border-color:#fde68a"><h3 style="color:#d97706">👑 PT JASTEB 5K</h3><p style="font-size:13px">Harga PT sekarang cuma 5K - PT tidak pakai SEND GMAIL.</p><br>
+<button type="button" class="btn" onclick="pilihPT('PT JASTEB 5K - 5.000')" style="background:linear-gradient(90deg,#f59e0b,#f97316);font-size:18px">👑 PT JASTEB - 5K</button>
+<button type="button" class="btn btn-green btn-small" onclick="orderPT()" style="font-size:16px">👑 ORDER PT JASTEB SEKARANG</button>
+<button type="button" class="btn btn-outline btn-small" onclick="orderPTWA()">💬 ORDER PT VIA WA</button>
+<div id="ptResult" class="result"></div>
+<div class="keuntungan"><b>✨ *KEUNTUNGAN*</b><ul>
+<li>✅ MENDAPATKAN PANEL JASTEB BERSAMA</li><li>✅ BISA JUALAN JASTEB</li><li>✅ BISA JUALAN UNCHEK</li><li>✅ BISA CEK CEK SENDIRI SEPUASNYA</li><li>✅ BISA STOK AKUN GG</li><li>✅ BISA JUAL SGMAIL</li><li>✅ AUTO JADI KANG JASTEB UNCHEK</li><li>✅ RESS CEPET MASUK</li><li>✅ RESS DERES DAN GACOR , RESS SUDAH PASTI MURNI NEBAR ADA WEBP NYA</li><li>✅ SISTEM PERPANJANGAN LEBIH HEMAT DAN BERKUALITAS</li><li>✅ <b>PERMANEN</b></li>
+</ul></div></div>
+
+<div class="card" style="border-color:#fed7aa"><h3 style="color:#ea580c">🔥 JASTEB - HARGA BARU</h3><p style="font-size:13px">Klik salah satu, langsung order - JASTEB pakai SEND GMAIL</p><br>
+<div class="harga jasteb">
+<button type="button" onclick="pilihHarga(this,'JASTEB 1K = 20 JASTEB')">1K<br><span style="font-size:18px">20 JASTEB</span></button>
+<button type="button" onclick="pilihHarga(this,'JASTEB 2K = 30 JASTEB')">2K<br><span style="font-size:18px">30 JASTEB</span></button>
+<button type="button" onclick="pilihHarga(this,'JASTEB 3K = 40 JASTEB')">3K<br><span style="font-size:18px">40 JASTEB</span></button>
+<button type="button" onclick="pilihHarga(this,'JASTEB 4K = 50 JASTEB')">4K<br><span style="font-size:18px">50 JASTEB</span></button>
+<button type="button" onclick="pilihHarga(this,'JASTEB 5K = 60 JASTEB')">5K<br><span style="font-size:18px">60 JASTEB</span></button>
+<button type="button" onclick="pilihHarga(this,'JASTEB 6K = 70 JASTEB')">6K<br><span style="font-size:18px">70 JASTEB</span></button>
+<button type="button" onclick="pilihHarga(this,'JASTEB 7K = 80 JASTEB')">7K<br><span style="font-size:18px">80 JASTEB</span></button>
+<button type="button" onclick="pilihHarga(this,'JASTEB 8K = 90 JASTEB')">8K<br><span style="font-size:18px">90 JASTEB</span></button>
+<button type="button" onclick="pilihHarga(this,'JASTEB 9K = 100 JASTEB')">9K<br><span style="font-size:18px">100 JASTEB</span></button>
+<button type="button" onclick="pilihHarga(this,'JASTEB 10K = 250 JASTEB')" style="background:#fef3c7;border-color:#f59e0b">10K 🔥<br><span style="font-size:18px">250 JASTEB</span><br><small>BEST SELLER</small></button>
+</div></div>
+
+<div class="card" style="border-color:#e9d5ff"><h3 style="color:#7e22ce">💜 UNCEK - HARGA BARU</h3><p style="font-size:13px">Klik salah satu, langsung order - UNCEK pakai SEND GMAIL</p><br>
+<div class="harga uncek">
+<button type="button" onclick="pilihHarga(this,'UNCEK 1K = 30 UNCEK')">1K<br><span style="font-size:18px">30 UNCEK</span></button>
+<button type="button" onclick="pilihHarga(this,'UNCEK 2K = 40 UNCEK')">2K<br><span style="font-size:18px">40 UNCEK</span></button>
+<button type="button" onclick="pilihHarga(this,'UNCEK 3K = 50 UNCEK')">3K<br><span style="font-size:18px">50 UNCEK</span></button>
+<button type="button" onclick="pilihHarga(this,'UNCEK 4K = 60 UNCEK')">4K<br><span style="font-size:18px">60 UNCEK</span></button>
+<button type="button" onclick="pilihHarga(this,'UNCEK 5K = 70 UNCEK')">5K<br><span style="font-size:18px">70 UNCEK</span></button>
+<button type="button" onclick="pilihHarga(this,'UNCEK 6K = 80 UNCEK')">6K<br><span style="font-size:18px">80 UNCEK</span></button>
+<button type="button" onclick="pilihHarga(this,'UNCEK 7K = 90 UNCEK')">7K<br><span style="font-size:18px">90 UNCEK</span></button>
+<button type="button" onclick="pilihHarga(this,'UNCEK 8K = 100 UNCEK')">8K<br><span style="font-size:18px">100 UNCEK</span></button>
+<button type="button" onclick="pilihHarga(this,'UNCEK 9K = 200 UNCEK')">9K<br><span style="font-size:18px">200 UNCEK</span></button>
+<button type="button" onclick="pilihHarga(this,'UNCEK 10K = 300 UNCEK')" style="background:#f3e8ff;border-color:#a855f7">10K 🔥<br><span style="font-size:18px">300 UNCEK</span><br><small>BEST SELLER</small></button>
+</div><br><p>Produk Dipilih: <b id="produkDipilih">Belum Pilih</b></p>
+<button type="button" class="btn" onclick="beliSekarang()" style="background:linear-gradient(90deg,#7e22ce,#a855f7)">🛒 BELI SEKARANG - JASTEB / UNCEK</button>
+
+<div id="orderFormBox" class="order-form hidden">
+<div class="info-gmail">📧 SEND GMAIL hanya untuk order <b>JASTEB / UNCEK</b></div>
+<h3 style="color:#007bff;margin-bottom:6px">📝 FORMULIR ORDER - ISI DULU</h3><p style="font-size:12px;color:#64748b">Isi Gmail + pesan kamu, baru klik SEND GMAIL</p>
+<label>👤 Nama Pembeli</label><input id="formNama" placeholder="Nama kamu">
+<label>📱 Nomor WhatsApp</label><input id="formWA" placeholder="08xxxxxxxxxx" inputmode="numeric">
+<label>📧 Gmail Kamu</label><input id="formEmail" type="email" placeholder="Contoh: namakamu@gmail.com" autocomplete="off">
+<label>📦 Produk Yang Dipilih</label><input id="formProduk" readonly style="background:#fff;font-weight:800">
+<label>💳 Metode Pembayaran</label><select id="formBayar"><option>QRIS</option><option>QRIS - GARZZSTORE</option></select>
+<label>💬 Pesan Untuk Admin</label><textarea id="formPesan" placeholder="Tulis pesan buat admin di sini... Contoh: Min, tolong diproses cepat ya, mau buat jualan. Udah transfer via QRIS."></textarea>
+<label>📝 Catatan Tambahan (boleh kosong)</label><textarea id="formCatatan" placeholder="Catatan lain kalau ada..."></textarea>
+<div class="flex"><button type="button" class="btn btn-white" onclick="tutupFormOrder()">❌ BATAL</button><button type="button" class="btn btn-green" onclick="kirimOrderGmail()">📧 SEND GMAIL</button></div>
+<button type="button" class="btn btn-outline btn-small" onclick="kirimOrderWA()">💬 KIRIM VIA WA JUGA</button>
+</div>
+
+<div id="beliResult" class="result"></div></div>
+
+<div class="card pay"><h3>💳 TEMPAT PEMBAYARAN - QRIS</h3><p>Scan QRIS Di Bawah - Foto Ke-1</p>
+<img id="qrisImg" src="qris.jpg" onerror="cobaNamaLain(this,'qris')">
+<p><b>Pembayaran: QRIS</b><br>Atas Nama: GARZZSTORE<br>NMID: ID1026612334924<br>Kota: KABUPATEN CIREBON</p><br>
+<div class="flex"><button type="button" class="btn" onclick="copyNama()">📋 SALIN NAMA GARZZSTORE</button><button type="button" class="btn btn-white" onclick="downloadQRIS()">⬇️ DOWNLOAD QRIS</button></div>
+<div class="info-foto">⚠️ Kalau QRIS nggak muncul, klik tombol bawah ini, pilih foto QRIS dari galeri!</div>
+<button type="button" class="btn btn-green btn-small" onclick="document.getElementById('inputQRIS').click()">🔄 GANTI FOTO QRIS DARI GALERI</button>
+<input type="file" id="inputQRIS" accept="image/*" hidden onchange="gantiFoto(event,'qris')">
+</div>
+
+<div class="card contoh" style="border-color:#bbf7d0"><h3 style="color:#16a34a">📸 CONTOH BUKTI TF</h3><p style="font-size:13px">Ini contoh bukti transfer yang benar. Ikutin seperti ini ya!</p>
+<div class="contoh-box"><b style="font-size:16px;color:#16a34a">📸 CONTOH BUKTI TF</b><br>
+<img id="contohBuktiImg" src="contoh-bukti.jpg" onerror="cobaNamaLain(this,'contoh')">
+<p style="font-size:13px;text-align:left">✅ Nominal terlihat jelas<br>✅ Nama pengirim terlihat<br>✅ Tanggal & jam terlihat<br>✅ Status BERHASIL / SUKSES</p></div>
+<div class="info-foto">⚠️ Kalau contoh nggak muncul, klik tombol bawah, pilih foto contoh dari galeri!</div>
+<button type="button" class="btn btn-green btn-small" onclick="document.getElementById('inputContoh').click()">🔄 GANTI FOTO CONTOH BUKTI TF</button>
+<input type="file" id="inputContoh" accept="image/*" hidden onchange="gantiFoto(event,'contoh')">
+</div>
+
+<div class="card kirim" style="border-color:#86efac"><h3 style="color:#16a34a">📤 TEMPAT FOTO - KIRIM BUKTI TF</h3><p style="font-size:13px">Udah transfer? Foto bukti TF kamu di sini!</p><br>
+<div class="upload-big" onclick="document.getElementById('buktiInput').click()"><div style="font-size:40px">📸</div><b style="font-size:17px;color:#16a34a">KLIK DI SINI - TEMPAT FOTO BUKTI TF</b><br><small>Ambil dari Galeri / Kamera</small><input type="file" id="buktiInput" accept="image/*" hidden onchange="previewBukti(event)"><img id="previewBukti" src=""><p id="teksBelumFoto" style="font-size:12px;color:#64748b;margin-top:8px">Belum ada foto - Klik kotak ini untuk pilih foto</p></div><br>
+<div class="flex"><button type="button" class="btn btn-white" onclick="document.getElementById('buktiInput').click()">📷 GANTI FOTO</button><button type="button" class="btn btn-green" onclick="hapusFotoBukti()">🗑️ HAPUS FOTO</button></div><br>
+<button type="button" class="btn btn-green" onclick="kirimBukti()" style="font-size:17px">🚀 KIRIM BUKTI TF - OTOMATIS KE GMAIL ADMIN</button>
+<div id="buktiOk" class="result">✅ Bukti Tersimpan Di DATABASE & Terkirim Ke Gmail garzzstore@gmail.com</div>
+<p style="font-size:12px;color:#64748b;text-align:center;margin-top:8px">Produk: <b id="produkBukti">Belum Pilih</b></p></div>
+
+<div class="card" style="border-color:#bfdbfe"><h3 style="color:#007bff">👀 SIAPA YANG BELI - PEMBELI TERBARU</h3>
+<p style="font-size:13px">Total yang udah beli: <b id="totalPembeliShow">0</b> order | <b id="totalOrangShow">0</b> orang</p><br>
+<div id="listPembeli"></div>
+<div class="admin-only">🔐 Refresh manual hanya untuk Admin.<br>List pembeli otomatis ke-update sendiri.</div>
+<p style="font-size:11px;color:#64748b;margin-top:8px">* Nama WA disensor demi privasi, cuma Admin yang liat lengkap di DATABASE</p></div>
+
+<div class="card"><h3>💬 Butuh Bantuan?</h3><div class="wa-box">📱 WA ADMIN GARZZSTORE<br><b>083893153774</b><br><small style="color:#64748b">Chat langsung, fast respon</small></div><button type="button" class="btn" onclick="chatAdmin()">💬 CHAT ADMIN GARZZSTORE VIA WHATSAPP 083893153774</button><button type="button" class="btn btn-outline btn-small" onclick="copyWA()">📋 SALIN NOMOR WA 083893153774</button></div>
+
+<div class="card footer-resmi"><h3>📢 KOMUNIKASI RESMI - GARZZSTORE</h3><p>Semua info promo, update harga, dan pengumuman resmi cuma di Channel ini. Jangan percaya info dari selain channel ini!</p><div class="channel-link">https://whatsapp.com/channel/0029Vb9uVXWElagpJhZCJ146</div><button type="button" class="btn" onclick="bukaChannel()" style="background:#fff;color:#075e54;font-size:17px">📢 JOIN CHANNEL WHATSAPP RESMI</button><button type="button" class="btn btn-outline btn-small" onclick="copyChannel()" style="border-color:#fff;color:#fff">📋 SALIN LINK CHANNEL</button><p style="font-size:11px;margin-top:10px">✅ Channel Resmi GARZZSTORE • Diupdate setiap hari</p></div>
+
+<div style="text-align:center;padding:10px 0 20px;color:#94a3b8;font-size:11px">© 2026 GARZZSTORE - GOJO SATORU • JASTEB • UNCEK • PANEL • PT JASTEB</div>
+</div>
+
+<div class="modal" id="adminModal"><div class="modal-inner">
+<h2>🔐 ADMIN - LIAT SIAPA YANG BELI</h2>
+<div id="pinBox"><p style="font-size:13px;color:#64748b;margin-bottom:8px">Masukkan PIN Admin</p><input type="password" id="pinInput" placeholder=".........." autocomplete="off"><button type="button" class="btn" onclick="checkPin()">MASUK</button><p style="font-size:11px;color:#94a3b8;margin-top:8px">Contoh: ..........</p></div>
+<div id="adminContent" class="hidden">
+<div class="stat"><div><b id="statTotal">0</b>Total Order</div><div><b id="statOrang">0</b>Orang Beli</div><div><b id="statBukti">0</b>Udah Kirim Bukti</div></div>
+<button type="button" class="btn btn-outline btn-small" onclick="refreshAdmin()">🔄 REFRESH LIST PEMBELI - KHUSUS ADMIN</button><br><br>
+<input id="searchAdmin" placeholder="Cari Nama / WA / Produk..." oninput="renderAdmin()" style="text-align:left">
+<div style="display:flex;gap:8px;margin-bottom:8px"><button type="button" class="btn btn-small" onclick="filterAdmin('all')" style="margin:0">Semua</button><button type="button" class="btn btn-small" onclick="filterAdmin('bukti')" style="margin:0;background:#7e22ce">Ada Bukti</button><button type="button" class="btn btn-small" onclick="filterAdmin('belum')" style="margin:0;background:#f59e0b">Belum Proses</button></div>
+<h3>🧾 DAFTAR PEMBELI LENGKAP</h3><div style="overflow:auto"><table><thead><tr><th>Tanggal</th><th>Nama</th><th>WA</th><th>Produk</th><th>Status</th><th>Bukti</th><th>Aksi</th></tr></thead><tbody id="orderTable"></tbody></table></div><br>
+<div class="flex"><button type="button" class="btn" onclick="downloadCSV()">⬇️ DOWNLOAD EXCEL</button><button type="button" class="btn btn-green" onclick="chatSemuaPembeli()">💬 CHAT SEMUA PEMBELI</button></div><br>
+<button type="button" class="btn btn-outline" onclick="closeAdmin()">Tutup</button></div></div></div>
+
+<script>
+let musicOn=false,adminUnlocked=false;
+var VIDEO_GOJO = [
+  {mp4:'https://media.tenor.com/LGCS8U0fTFkAAAAC/gojo-satoru-jjk.mp4', gif:'https://media.tenor.com/LGCS8U0fTFkAAAAd/gojo-satoru-jjk.gif', label:'1. GOJO AURA', glow:'rgba(0,150,255,.35)'},
+  {mp4:'https://media.wallpaperengine.space/fallback/live-capture/v1/jujutsu-kaisen-back-to-fight-gojo-satoru.mp4', gif:'https://static.wikia.nocookie.net/jujutsu-kaisen/images/5/5a/Satoru_Gojo_arrives_on_the_battlefield_%28Anime%29.png', label:'2. GOJO MATA BIRU', glow:'rgba(0,180,255,.5)'},
+  {mp4:'https://media.tenor.com/tcrdhk9OcuQAAAAC/mugen-gojo-vs-jogo.mp4', gif:'https://media.tenor.com/tcrdhk9OcuQAAAAd/mugen-gojo-vs-jogo.gif', label:'3. GOJO FIGHT', glow:'rgba(168,85,247,.45)'}
+];
+function gantiVideoGojo(no){
+  var d = VIDEO_GOJO[no-1] || VIDEO_GOJO[0];
+  var v=document.getElementById('vid1');
+  var g=document.getElementById('gojoGif');
+  var glow=document.querySelector('.gojo-glow');
+  if(v){ v.src=d.mp4; v.load(); v.play().catch(function(){}); v.onerror=function(){ if(g){g.style.display='block';} }; }
+  if(g){ g.src=d.gif; g.style.display='block'; setTimeout(function(){ if(v && v.videoWidth>0){ g.style.display='none'; } },3000); }
+  if(glow){ glow.style.background='radial-gradient(circle at 50% 30%,'+d.glow+',transparent 55%),linear-gradient(180deg,rgba(0,0,0,.1),transparent 35%,rgba(0,0,0,.3) 60%,rgba(0,0,0,.93))'; }
+  [1,2,3].forEach(function(i){var b=document.getElementById('btnVid'+i); if(b) b.classList.toggle('on',i===no);});
+  var cap=document.getElementById('videoCaption'); if(cap) cap.innerText='🎬 Sekarang: '+d.label;
+}
+function updateMusicBtns(on){var b=document.getElementById('musicBtn');var big=document.getElementById('musicBigBtn');if(b){b.innerText=on?'🎵 Musik ON':'🎵 Musik';b.classList.toggle('on',on)}if(big){big.innerText=on?'⏸️ MATIKAN MUSIK':'🎵 PUTAR MUSIK';big.classList.toggle('off',!on)}}
+function toggleMusic(){var m=document.getElementById('bgMusic');if(m.paused){m.volume=0.5;m.play().catch(()=>{});musicOn=true}else{m.pause();musicOn=false}updateMusicBtns(musicOn)}
+function setMusicName(n){var a=document.getElementById('musicName');var b=document.getElementById('musicName2');if(a)a.innerText='🎶 Musik: '+n;if(b)b.innerText=n}
+var musikUrlBaru = null;
+function loadMusik(){ setMusicName('Bawaan / musik.mp3'); }
+function gantiMusik(e){
+  var f = e.target.files && e.target.files[0]; if(!f) return;
+  if(musikUrlBaru){ try{URL.revokeObjectURL(musikUrlBaru);}catch(err){} }
+  musikUrlBaru = URL.createObjectURL(f);
+  var m=document.getElementById('bgMusic'); m.src=musikUrlBaru; m.volume=0.5;
+  m.play().then(function(){ musicOn=true; updateMusicBtns(true); setMusicName(f.name+' ✅ KE-GANTI!'); alert('Musik berhasil diganti jadi: '+f.name+' ✅\nKlik PUTAR MUSIK kalau belum bunyi.'); }).catch(function(){ musicOn=false; updateMusicBtns(false); setMusicName(f.name+' - Klik PUTAR MUSIK'); alert('Lagu udah kepilih: '+f.name+'\nTinggal klik tombol PUTAR MUSIK / MUSIK ON ya!'); });
+  e.target.value='';
+}
+function hapusMusik(){
+  if(musikUrlBaru){ try{URL.revokeObjectURL(musikUrlBaru);}catch(err){} musikUrlBaru=null; }
+  var m=document.getElementById('bgMusic'); m.pause(); musicOn=false; updateMusicBtns(false); m.src='musik.mp3'; m.load(); setMusicName('Bawaan / musik.mp3'); alert('Musik balik ke bawaan!');
+}
+document.addEventListener('click',function(){if(!musicOn){var m=document.getElementById('bgMusic');m.volume=0.5;m.play().then(()=>{musicOn=true;updateMusicBtns(true)}).catch(()=>{})}},{once:true});
+window.addEventListener('load',loadMusik);
+function bukaWA(pesan){window.location.href='https://api.whatsapp.com/send?phone=6283893153774&text='+encodeURIComponent(pesan)}
+function bukaWAke(nomor,pesan){window.location.href='https://api.whatsapp.com/send?phone=62'+String(nomor).replace(/^0/,'')+'&text='+encodeURIComponent(pesan)}
+function bukaChannel(){window.open('https://whatsapp.com/channel/0029Vb9uVXWElagpJhZCJ146','_blank')}
+function copyChannel(){try{navigator.clipboard.writeText('https://whatsapp.com/channel/0029Vb9uVXWElagpJhZCJ146')}catch(e){}alert('Link Channel tersalin!')}
+function copyWA(){try{navigator.clipboard.writeText('083893153774')}catch(e){}alert('Nomor WA tersalin: 083893153774')}
+function getDB(k,d){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}}
+function setDB(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let orders=getDB('garzz_orders',[]),produkTerpilih='',filterMode='all';
+orders.forEach(function(o){if(o.produk){o.produk=o.produk.replace(/DANA - 083893153774/g,'QRIS').replace(/Bayar: DANA/g,'Bayar: QRIS')}});
+function saveAll(){setDB('garzz_orders',orders)}
+function sensorNama(n){if(!n) return '-'; if(n.length<=2) return n[0]+'***'; return n[0]+'***'+n.slice(-1)}
+function isJastebUncek(p){if(!p) return false;var s=p.toUpperCase();return s.indexOf('JASTEB')===0 || s.indexOf('UNCEK')===0}
+function isPanel(p){return p&&p.toUpperCase().indexOf('PANEL')===0}
+function getPanelData(){return{namaPanel:document.getElementById('panelNama').value.trim(),pesan:document.getElementById('panelPesan').value.trim()}}
+function simpanOrderSederhana(p){var n=localStorage.getItem('garzz_nama')||'Pembeli',w=localStorage.getItem('garzz_wa')||'-';var d={tanggal:new Date().toLocaleString('id-ID'),nama:n,wa:w,produk:p,bukti:'',status:'baru'};orders.push(d);saveAll();renderAdmin();renderPembeli();return d}
+function renderPembeli(){
+  orders=getDB('garzz_orders',[]);
+  var list=document.getElementById('listPembeli');
+  var totalEl=document.getElementById('totalPembeliShow');
+  var orangEl=document.getElementById('totalOrangShow');
+  var uniq={}; orders.forEach(o=>{if(o.nama) uniq[o.nama.toLowerCase()+'|'+o.wa]=1});
+  if(totalEl) totalEl.innerText=orders.length;
+  if(orangEl) orangEl.innerText=Object.keys(uniq).length;
+  if(!list) return;
+  if(orders.length===0){ list.innerHTML='<p style="text-align:center;color:#64748b;font-size:13px">Belum ada yang beli, jadi yang pertama yuk! 🔥</p>'; return; }
+  var html='';
+  var show=orders.slice().reverse().slice(0,10);
+  show.forEach(function(o){
+    var inisial=(o.nama||'?').charAt(0).toUpperCase();
+    var status=o.bukti?'<span class="badge badge-bukti">✅ UDAH KIRIM BUKTI</span>':(o.status==='proses'?'<span class="badge badge-proses">✅ SUDAH DIPROSES</span>':'<span class="badge badge-baru">🆕 BARU ORDER</span>');
+    html+='<div class="buyer-item"><div class="buyer-ava">'+inisial+'</div><div style="flex:1"><b>'+sensorNama(o.nama)+'</b> '+status+'<br><small>📦 '+o.produk+'<br>🕒 '+o.tanggal+'</small></div><div style="font-size:20px">✅</div></div>';
+  });
+  list.innerHTML=html;
+}
+function refreshAdmin(){if(!adminUnlocked){alert('Refresh List Pembeli hanya untuk Admin! Silakan login Admin dulu dengan PIN.');openAdmin();return}orders=getDB('garzz_orders',[]);renderPembeli();renderAdmin();alert('List Pembeli berhasil di-refresh (Admin) ✅')}
+function refreshListPembeli(){refreshAdmin()}
+function videoGagal(){}
+function cobaVideoLagi(){var v=document.getElementById('vid1');if(v){var s=v.src;v.src='';setTimeout(function(){v.src=s},100)}}
+function playVideo(){var v=document.getElementById('vid1');if(v){v.muted=false;v.play().catch(function(){});}}
+function toggleMute(id,btn){var v=document.getElementById(id);if(v){v.muted=!v.muted;if(btn)btn.innerText=v.muted?'🔊 Suara':'🔇 Mute'}}
+setTimeout(function(){var v=document.getElementById('vid1');var g=document.getElementById('gojoGif');if(v && v.videoWidth>0 && g){g.style.display='none';}},3500);
+var qrisCoba=0, contohCoba=0;
+function cobaNamaLain(img,tipe){var simpan=localStorage.getItem(tipe==='qris'?'garzz_qris':'garzz_contoh');if(simpan){img.src=simpan;img.onerror=null;return}var listQris=['qris.jpg','QRIS.jpg','Qris.jpg','qris.png','QRIS.png','bukti.jpg','contoh-bukti.jpg'];var listContoh=['contoh-bukti.jpg','contoh.jpg','bukti.jpg','Bukti.jpg','contoh-bukti.png','contoh.png'];var list=tipe==='qris'?listQris:listContoh;var idx=tipe==='qris'?qrisCoba:contohCoba;if(idx<list.length-1){if(tipe==='qris')qrisCoba++;else contohCoba++;img.src=list[idx+1]}else{img.src='https://via.placeholder.com/400x500?text='+(tipe==='qris'?'QRIS+BELUM+KE-UPLOAD':'CONTOH+BUKTI+TF');img.onerror=null}}
+function gantiFoto(e,tipe){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{localStorage.setItem(tipe==='qris'?'garzz_qris':'garzz_contoh',r.result)}catch(err){alert('Foto terlalu besar!');return}var img=document.getElementById(tipe==='qris'?'qrisImg':'contohBuktiImg');img.onerror=null;img.src=r.result;alert('Berhasil keganti!')};r.readAsDataURL(f)}
+window.addEventListener('load',function(){var q=localStorage.getItem('garzz_qris');if(q){var iq=document.getElementById('qrisImg');iq.onerror=null;iq.src=q}var c=localStorage.getItem('garzz_contoh');if(c){var ic=document.getElementById('contohBuktiImg');ic.onerror=null;ic.src=c}renderPembeli()});
+function loginBeli(){var n=document.getElementById('loginNama').value.trim();var w=document.getElementById('loginWA').value.trim().replace(/[^0-9]/g,'');var err=document.getElementById('loginError');if(err)err.innerText='';if(!n){if(err)err.innerText='Isi Nama Kamu Dulu!';alert('Isi Nama Kamu Dulu!');return}if(!w||w.length<9){if(err)err.innerText='Nomor WA kurang!';alert('Isi Nomor WA Kamu Dulu!');return}try{localStorage.setItem('garzz_nama',n);localStorage.setItem('garzz_wa',w)}catch(e){}document.getElementById('pageLogin').style.display='none';var main=document.getElementById('pageMain');main.classList.remove('hidden');main.style.display='block';document.getElementById('showNama').innerText=n;alert('Berhasil Masuk! Halo '+n);renderPembeli()}
+function logout(){try{localStorage.removeItem('garzz_nama');localStorage.removeItem('garzz_wa')}catch(e){}location.reload()}
+function chatAdmin(){bukaWA('Halo Min GARZZSTORE, Saya Mau Beli Jasteb')}
+function pilihHarga(el,p){produkTerpilih=p;document.querySelectorAll('.harga button').forEach(b=>b.classList.remove('active'));el.classList.add('active');document.getElementById('produkDipilih').innerText=p;var pb=document.getElementById('produkBukti');if(pb)pb.innerText=p;if(isPanel(p)){var pp=document.getElementById('produkPanel');if(pp)pp.innerText=p}document.getElementById('orderFormBox').classList.add('hidden');document.getElementById('beliResult').style.display='none'}
+function pilihPT(p){produkTerpilih=p;document.querySelectorAll('.harga button').forEach(b=>b.classList.remove('active'));document.getElementById('produkDipilih').innerText=p;var pb=document.getElementById('produkBukti');if(pb)pb.innerText=p;document.getElementById('orderFormBox').classList.add('hidden');var el=document.getElementById('ptResult');el.style.display='block';el.innerHTML='✅ Kamu pilih <b>'+p+'</b><br>PT tidak pakai SEND GMAIL.<br>Klik <b>ORDER PT JASTEB</b> di atas untuk order!';}
+function orderPanel(){if(!produkTerpilih||!isPanel(produkTerpilih)){alert('Pilih Sewa Panel dulu! Klik salah satu jam di atas.');return}var pd=getPanelData();if(!pd.namaPanel){alert('Isi Request Nama Panel dulu! Contoh: garzz-panel-01');document.getElementById('panelNama').focus();return}var produkLengkap=produkTerpilih+' | Request Nama Panel: '+pd.namaPanel+' | Pesan Panel: '+(pd.pesan||'-');var d=simpanOrderSederhana(produkLengkap);var el=document.getElementById('panelResult');el.style.display='block';el.innerHTML='✅ <b>ORDER PANEL BERHASIL!</b><br>📦 '+produkTerpilih+'<br>🖥️ Request Nama Panel: <b>'+pd.namaPanel+'</b><br>💬 Pesan: <b>'+(pd.pesan||'-')+'</b><br>👤 '+d.nama+'<br>1. Transfer via <b>QRIS</b> di bawah<br>2. Upload Bukti TF di bawah';var pb=document.getElementById('produkBukti');if(pb)pb.innerText=produkLengkap}
+function orderPanelWA(){if(!produkTerpilih||!isPanel(produkTerpilih)){alert('Pilih Sewa Panel dulu!');return}var pd=getPanelData();if(!pd.namaPanel){alert('Isi Request Nama Panel dulu!');return}var n=localStorage.getItem('garzz_nama')||'Pembeli';var produkLengkap=produkTerpilih+' | Request Nama Panel: '+pd.namaPanel+' | Pesan Panel: '+(pd.pesan||'-');simpanOrderSederhana(produkLengkap);bukaWA('Halo Min GARZZSTORE, Saya Order '+produkTerpilih+'\nNama: '+n+'\nRequest Nama Panel: '+pd.namaPanel+'\nPesan: '+(pd.pesan||'-')+'\nUdah transfer via QRIS, mau kirim bukti.')}
+function orderPT(){var p='PT JASTEB 5K - 5.000';produkTerpilih=p;document.getElementById('produkDipilih').innerText=p;var d=simpanOrderSederhana(p);var el=document.getElementById('ptResult');el.style.display='block';el.innerHTML='✅ <b>ORDER PT BERHASIL!</b><br>👑 '+p+'<br>👤 '+d.nama+'<br>1. Transfer via <b>QRIS</b> di bawah<br>2. Upload Bukti TF di bawah';var pb=document.getElementById('produkBukti');if(pb)pb.innerText=p}
+function orderPTWA(){var p='PT JASTEB 5K - 5.000';var n=localStorage.getItem('garzz_nama')||'Pembeli';simpanOrderSederhana(p);bukaWA('Halo Min GARZZSTORE, Saya Order '+p+' - Nama: '+n+' - Udah transfer via QRIS, mau kirim bukti.')}
+function beliSekarang(){if(!produkTerpilih){alert('Pilih Harga Dulu!');return}if(!isJastebUncek(produkTerpilih)){var el=document.getElementById('beliResult');document.getElementById('orderFormBox').classList.add('hidden');el.style.display='block';el.innerHTML='✅ Kamu pilih <b>'+produkTerpilih+'</b><br>PANEL / PT tidak pakai SEND GMAIL.<br>1. Transfer via <b>QRIS</b> di bawah<br>2. Upload Bukti TF di bawah';return}document.getElementById('orderFormBox').classList.remove('hidden');document.getElementById('formNama').value=localStorage.getItem('garzz_nama')||document.getElementById('loginNama').value||'';document.getElementById('formWA').value=localStorage.getItem('garzz_wa')||document.getElementById('loginWA').value||'';document.getElementById('formEmail').value=localStorage.getItem('garzz_email')||'';document.getElementById('formProduk').value=produkTerpilih;document.getElementById('orderFormBox').scrollIntoView({behavior:'smooth'})}
+function tutupFormOrder(){document.getElementById('orderFormBox').classList.add('hidden')}
+function getFormData(){return{nama:document.getElementById('formNama').value.trim(),wa:document.getElementById('formWA').value.trim().replace(/[^0-9]/g,''),email:document.getElementById('formEmail').value.trim(),produk:document.getElementById('formProduk').value,bayar:document.getElementById('formBayar').value,pesan:document.getElementById('formPesan').value.trim(),catatan:document.getElementById('formCatatan').value.trim()}}
+function simpanOrderDariForm(d){var tanggal=new Date().toLocaleString('id-ID');try{localStorage.setItem('garzz_email',d.email)}catch(e){}orders.push({tanggal:tanggal,nama:d.nama,wa:d.wa,produk:d.produk+' | Gmail: '+d.email+' | Bayar: '+d.bayar+' | Pesan: '+(d.pesan||'-')+' | Catatan: '+(d.catatan||'-'),bukti:'',status:'baru'});saveAll();renderAdmin();renderPembeli();return tanggal}
+function kirimOrderGmail(){var d=getFormData();if(!isJastebUncek(d.produk)){alert('SEND GMAIL hanya untuk order JASTEB / UNCEK! Untuk PANEL / PT langsung transfer QRIS + upload bukti.');return}if(!d.nama){alert('Isi Nama dulu di formulir!');return}if(!d.wa||d.wa.length<9){alert('Isi WA dulu di formulir!');return}if(!d.email||d.email.indexOf('@')===-1){alert('Isi Gmail kamu dulu! Contoh: namakamu@gmail.com');return}if(!d.pesan){alert('Isi Pesan Untuk Admin dulu!');return}var tanggal=simpanOrderDariForm(d);var el=document.getElementById('beliResult');el.style.display='block';el.innerHTML='✅ <b>FORMULIR TERKIRIM!</b><br>👤 Nama: <b>'+d.nama+'</b><br>📱 WA: <b>'+d.wa+'</b><br>📧 Gmail: <b>'+d.email+'</b><br>📦 Produk: <b>'+d.produk+'</b><br>💳 Bayar: <b>'+d.bayar+'</b><br>💬 Pesan: <b>'+d.pesan+'</b><br><br>Gmail lagi dibuka, tinggal klik KIRIM di Gmail!';var subj=encodeURIComponent('ORDER BARU - '+d.produk+' - '+d.nama);var body=encodeURIComponent('Halo Admin GARZZSTORE,\n\nSaya mau ORDER:\n\n👤 Nama: '+d.nama+'\n📱 WA: '+d.wa+'\n📧 Gmail Saya: '+d.email+'\n📦 Produk: '+d.produk+'\n💳 Pembayaran: '+d.bayar+'\n\n💬 PESAN UNTUK ADMIN:\n'+d.pesan+'\n\n📝 Catatan Tambahan: '+(d.catatan||'-')+'\n🕒 Tanggal: '+tanggal+'\n\nMohon diproses ya min. Terima kasih!');window.open('https://mail.google.com/mail/?view=cm&to=garzzstore@gmail.com&su='+subj+'&body='+body,'_blank')}
+function kirimOrderWA(){var d=getFormData();if(!d.nama){alert('Isi Nama dulu!');return}bukaWA('Halo Min GARZZSTORE, Saya Order '+d.produk+' - Nama: '+d.nama+' - WA: '+d.wa+' - Gmail: '+(d.email||'-')+' - Bayar: '+d.bayar+' - Pesan: '+(d.pesan||'-'))}
+function copyNama(){try{navigator.clipboard.writeText('GARZZSTORE')}catch(e){}alert('Nama tersalin: GARZZSTORE')}
+function downloadQRIS(){var a=document.createElement('a');a.href=document.getElementById('qrisImg').src;a.download='QRIS-GARZZSTORE.jpg';a.click()}
+let buktiData='';function previewBukti(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){buktiData=r.result;var p=document.getElementById('previewBukti');p.src=buktiData;p.style.display='block';var t=document.getElementById('teksBelumFoto');if(t)t.innerText='✅ Foto udah kepilih!'};r.readAsDataURL(f)}
+function hapusFotoBukti(){buktiData='';var p=document.getElementById('previewBukti');p.src='';p.style.display='none';var t=document.getElementById('teksBelumFoto');if(t)t.innerText='Belum ada foto - Klik kotak ini untuk pilih foto';document.getElementById('buktiInput').value=''}
+function kirimBukti(){if(!buktiData){alert('Pilih Foto Bukti TF Dulu!');return}var n=localStorage.getItem('garzz_nama')||'Pembeli',w=localStorage.getItem('garzz_wa')||'-';orders.push({tanggal:new Date().toLocaleString('id-ID'),nama:n,wa:w,produk:'BUKTI TF - '+(produkTerpilih||'PANEL'),bukti:buktiData,status:'bukti'});saveAll();renderPembeli();document.getElementById('buktiOk').style.display='block';var s=encodeURIComponent('BUKTI TF - '+n),b=encodeURIComponent('BUKTI TF:\nNama: '+n+'\nWA: '+w+'\nProduk: '+(produkTerpilih||'PANEL'));window.open('https://mail.google.com/mail/?view=cm&to=garzzstore@gmail.com&su='+s+'&body='+b,'_blank');bukaWA('Halo Min GARZZSTORE, Saya '+n+' Sudah Transfer & Upload Bukti TF')}
+function openAdmin(){document.getElementById('adminModal').classList.add('open')}
+function closeAdmin(){document.getElementById('adminModal').classList.remove('open')}
+function checkPin(){var v=document.getElementById('pinInput').value.trim().toUpperCase();if(v==='GARZZJASTEB'){adminUnlocked=true;document.getElementById('pinBox').classList.add('hidden');document.getElementById('adminContent').classList.remove('hidden');renderAdmin()}else alert('PIN Salah!')}
+function filterAdmin(m){filterMode=m;renderAdmin()}
+function tandaiProses(i){orders[i].status='proses';saveAll();renderAdmin();renderPembeli()}
+function chatSemuaPembeli(){bukaWA('Halo, ini GARZZSTORE. Terima kasih sudah beli! Ada promo baru nih 🔥')}
+function chatPembeli(wa,nama,produk){bukaWAke(wa,'Halo '+nama+', order '+produk+' kamu sudah kami proses!')}
+function renderAdmin(){
+  if(!adminUnlocked) return;
+  var q=(document.getElementById('searchAdmin').value||'').toLowerCase();
+  var uniq={}; orders.forEach(o=>{if(o.nama) uniq[o.nama.toLowerCase()+'|'+o.wa]=1});
+  var buktiCount=orders.filter(o=>o.bukti).length;
+  document.getElementById('statTotal').innerText=orders.length;
+  document.getElementById('statOrang').innerText=Object.keys(uniq).length;
+  document.getElementById('statBukti').innerText=buktiCount;
+  var oh='';
+  for(var i=orders.length-1;i>=0;i--){var o=orders[i];
+    if((o.nama+o.wa+o.produk).toLowerCase().indexOf(q)===-1) continue;
+    if(filterMode==='bukti' && !o.bukti) continue;
+    if(filterMode==='belum' && o.status==='proses') continue;
+    var st=o.bukti?'<span class="badge badge-bukti">BUKTI</span>':(o.status==='proses'?'<span class="badge badge-proses">PROSES</span>':'<span class="badge badge-baru">BARU</span>');
+    oh+='<tr><td>'+o.tanggal+'</td><td><b>'+o.nama+'</b></td><td>'+o.wa+'</td><td>'+o.produk+'</td><td>'+st+'</td><td>'+(o.bukti?'<button onclick="lihatBukti('+i+')">📸 Lihat</button>':'-')+'</td><td><button onclick="tandaiProses('+i+')" style="background:#16a34a;color:#fff;border:none;padding:5px 8px;border-radius:6px;margin-bottom:4px">✅ Proses</button><br><button onclick="hapusOrder('+i+')" style="background:#ef4444;color:#fff;border:none;padding:5px 8px;border-radius:6px">Hapus</button><br><button onclick="chatPembeli(\''+o.wa+'\',\''+o.nama+'\',\''+o.produk+'\')" style="background:#25D366;color:#fff;border:none;padding:5px 8px;border-radius:6px;margin-top:4px">💬 Chat Dia</button></td></tr>';
+  }
+  document.getElementById('orderTable').innerHTML=oh||'<tr><td colspan="7">Belum ada order</td></tr>';
+}
+function hapusOrder(i){if(!confirm('Hapus order ini?'))return;orders.splice(i,1);saveAll();renderAdmin();renderPembeli()}
+function lihatBukti(i){var w=window.open('');w.document.write('<img src="'+orders[i].bukti+'" style="width:100%;max-width:400px">')}
+function downloadCSV(){var csv='DATABASE GARZZSTORE\n\nORDER\nTanggal,Nama,WA,Produk,Status\n'+orders.map(o=>'"'+o.tanggal+'","'+o.nama+'","'+o.wa+'","'+o.produk+'","'+(o.bukti?'ADA BUKTI':o.status||'BARU')+'"').join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='database-garzzstore.csv';a.click()}
+setInterval(renderPembeli,10000);
+</script></body></html>
